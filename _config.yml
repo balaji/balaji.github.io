@@ -44,10 +44,6 @@ collections:
     output: true
     permalink: /:title
 
-# Serve .well-known (WebFinger for @bala@balaji.dev); Jekyll skips dot-folders by default.
-include:
- - ".well-known"
-
 # Exclude from processing.
 exclude:
  - ".jekyll-cache"
