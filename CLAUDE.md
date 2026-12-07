@@ -1,84 +1,24 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance when working with code in this repository.
 
 ## About
 
-Personal blog at [balaji.dev](https://balaji.dev) — Jekyll static site deployed to GitHub Pages via the `master` branch.
+Personal landing hub at [balaji.dev](https://balaji.dev) — pure static HTML/CSS deployed directly to GitHub Pages on push to `master` via `.github/workflows/pages.yml` (`.nojekyll` disables Jekyll).
 
-## Commands
+Long-form blog posts now live in a separate repository for `blogs.balaji.dev`, and microblogs live on Mastodon at `social.balaji.dev`.
+
+## Local Preview
 
 ```bash
-# Install dependencies (first time)
-bundle install
-
-# Serve locally with live reload
-bundle exec jekyll serve
-
-# Build for production
-bundle exec jekyll build
+python3 -m http.server 8000
 ```
-
-The site auto-deploys on push to `master` via `.github/workflows/jekyll.yml`.
-
-## Post Types and Front Matter
-
-There are two post types, distinguished by layout and tag:
-
-### Microblog (short-form)
-No body content — everything goes in the `gist` field. Used for short thoughts, reactions, links.
-
-```yaml
----
-layout: microblog
-date: 2025-01-14T14:34:14+01:00
-tags:
-  - sometag
-gist: >-
-  Content here. HTML is allowed, e.g. <br><br> for paragraph breaks.
-img:
-  src: filename.jpg   # relative to /assets/img/
-  width: 400
----
-```
-
-### Blog post (long-form)
-Body content in Markdown below front matter. The `gist` field is used as a teaser on the home feed and should link to the post.
-
-```yaml
----
-layout: post
-date: 2025-01-05T18:56:32+01:00
-title: Post Title
-categories:
-  - software
-tags:
-  - blog        # IMPORTANT: must include "blog" tag for home feed styling
-gist: >-
-  <a href="/post-slug">Post Title</a>
-img:
-  src: filename.jpg
-  width: 400
----
-
-Post body in Markdown...
-```
-
-**The `blog` tag** controls home feed display: posts tagged `blog` get the `.blog` CSS class, `bookmark` gets `.bookmark`, everything else gets `.microblog`.
-
-## File Naming
-
-Posts go in `_posts/` with filename format: `YYYY-MM-DD-slug.md`. The permalink is `/:title` (the slug without the date).
 
 ## Architecture
 
-- `_layouts/home.html` — home feed; renders `post.gist` (truncated to 700 chars) for all posts, paginated at 10
-- `_layouts/microblog.html` — renders `page.gist` + optional image
-- `_layouts/post.html` — renders full Markdown body
-- `_layouts/default.html` — base layout wrapping all others
-- `_includes/` — shared partials (head, header, footer, author)
-- `_pages/` — static pages (about), output as collections
-- `assets/img/` — images referenced in posts
-- `_site/` — build output, not committed
-
-Tags are archived at `/tags/:name/` via `jekyll-archives`.
+- `index.html` — Single-page link hub (profile bio, links to Blog, Social, GitHub, Resume, Email, and Personal Projects section).
+- `assets/style.css` — Shared stylesheet with light/dark theme tokens (`prefers-color-scheme` + `light-dark()`).
+- `assets/resume.pdf` — Resume PDF linked from the hub.
+- `404.html` — Static 404 page.
+- `<slug>/index.html` — Static HTML redirects (`<meta http-equiv="refresh">` + `window.location.replace`) for the 17 blog posts moved to `https://blogs.balaji.dev/<slug>`, plus `about/index.html` and `tags/blog/index.html`.
+- `kamal-70-films.html` — Standalone static page preserved at `/kamal-70-films.html`.
